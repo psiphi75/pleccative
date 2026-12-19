@@ -34,7 +34,7 @@ Addition is commutative but **not associative**: `(+1 + -1) + |1 = |1`, but `+1 
 
 ```toml
 [dependencies]
-pleccative = { path = "." }   # not published to crates.io
+pleccative = "0.1"
 ```
 
 ```rust
@@ -108,7 +108,7 @@ Without `std` or `libm`, float `sqrt()` returns `None`. Integer square roots alw
 For an embedded or other `no_std` target:
 
 ```toml
-pleccative = { path = ".", default-features = false, features = ["libm"] }
+pleccative = { version = "0.1", default-features = false, features = ["libm"] }
 ```
 
 ### SIMD performance
@@ -128,6 +128,10 @@ SIMD is only used where it measured faster than a plain loop. These are speed-up
 `mul` never uses SIMD, because the compiler already vectorizes the plain loop. `add` uses SIMD only for 16- and 32-bit integers and floats. With or without the feature, the results are identical to the normal operators, with one exception: a float `product` can round slightly differently from multiplying left to right.
 
 `wide` chooses its instructions at compile time. To get the full speed-up on x86, enable AVX2, for example with `RUSTFLAGS="-C target-cpu=native"`.
+
+## License
+
+Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT), at your option.
 
 ## Development
 

@@ -2,6 +2,11 @@
 name = "pleccative"
 version = "0.1.0"
 edition = "2024"
+description = "Pleccative numbers (a sign of +, - or |, and a magnitude), following the LessWrong post \"Let's do the pleccatives\". no_std, with optional SIMD batch operations."
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+keywords = ["pleccative", "number", "math", "no-std", "simd"]
+categories = ["mathematics", "no-std", "no-std::no-alloc"]
 
 [features]
 default = ["std"]
